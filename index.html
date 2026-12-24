@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#762c20">
-  <meta name="description" content="Pollos y Cochinito Horneado. Haz tu pedido por WhatsApp.">
+  <meta name="description" content="Pollos y Cochinito Horneado. Cochinito horneado, pollo, guarniciones y pedidos por WhatsApp.">
   <title>Pollos y Cochinito Horneado</title>
   <style>
     :root {
@@ -15,19 +15,19 @@
       --cream: #fff8ed;
       --ink: #30241f;
       --muted: #74665e;
+      --green: #25814d;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background: var(--cream);
       color: var(--ink);
-      font-family: Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.55;
     }
-
-    a { color: inherit; }
 
     .topbar {
       padding: 9px 16px;
@@ -38,9 +38,8 @@
     }
 
     header {
-      overflow: hidden;
       color: white;
-      background: linear-gradient(120deg, #572019, #8a3521 56%, #b84e27);
+      background: linear-gradient(120deg, #572019, #8a3521 58%, #b84e27);
     }
 
     .nav, .hero, main {
@@ -57,28 +56,29 @@
     }
 
     .brand {
+      color: white;
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 850;
       text-decoration: none;
     }
 
     .navlinks {
       display: flex;
-      gap: 24px;
+      gap: 22px;
     }
 
     .navlinks a {
       color: white;
-      font-weight: bold;
+      font-weight: 700;
       text-decoration: none;
     }
 
-    .hero { padding: 54px 0 82px; }
+    .hero { padding: 54px 0 78px; }
 
     .eyebrow, .section-kicker {
-      color: #e98135;
+      color: var(--orange);
       font-size: .8rem;
-      font-weight: 800;
+      font-weight: 850;
       letter-spacing: .14em;
       text-transform: uppercase;
     }
@@ -90,6 +90,7 @@
       margin: 10px 0 14px;
       font-size: clamp(2.4rem, 6vw, 4.7rem);
       line-height: 1.02;
+      letter-spacing: -.04em;
     }
 
     .hero p {
@@ -109,16 +110,15 @@
       display: inline-block;
       padding: 13px 21px;
       border-radius: 999px;
-      font-weight: bold;
+      font-weight: 800;
       text-decoration: none;
     }
 
     .button-gold { background: var(--gold); color: #3e2115; }
-    .button-ghost { border: 1px solid #ffffff70; color: white; }
-    .button-whatsapp { background: #35a968; color: white; }
+    .button-ghost { border: 1px solid #ffffff80; color: white; }
+    .button-whatsapp { background: var(--green); color: white; }
 
     .section { padding: 58px 0; }
-
     .section-head { margin-bottom: 22px; }
 
     h2 {
@@ -126,29 +126,77 @@
       color: var(--wine);
       font-size: clamp(1.8rem, 4vw, 2.55rem);
       line-height: 1.1;
+      letter-spacing: -.03em;
     }
 
-    .section-head p { color: var(--muted); }
+    .section-head p {
+      max-width: 560px;
+      color: var(--muted);
+    }
 
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 17px;
     }
 
     .dish {
-      min-height: 175px;
-      padding: 22px;
+      overflow: hidden;
       border: 1px solid #eadccd;
       border-radius: 18px;
       background: #fffdf9;
       box-shadow: 0 6px 20px #542c1210;
     }
 
-    .dish h3 { margin: 0; color: var(--wine-dark); }
-    .dish p { color: var(--muted); }
-    .price { color: var(--wine); font-size: 1.1rem; font-weight: 800; }
-    .unit { color: var(--muted); font-size: .85rem; font-weight: normal; }
+    .dish img {
+      display: block;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: #eadccd;
+    }
+
+    .dish-content { padding: 18px 20px 21px; }
+    .dish h3 { margin: 0; color: var(--wine-dark); font-size: 1.1rem; }
+
+    .dish p {
+      min-height: 44px;
+      margin: 9px 0 14px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .price {
+      color: var(--wine);
+      font-size: 1.13rem;
+      font-weight: 850;
+    }
+
+    .unit {
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    .extras {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .extra {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 1px solid #eadccd;
+      border-radius: 14px;
+      background: #fffdf9;
+    }
+
+    .extra strong { color: var(--wine-dark); }
+    .extra span { color: var(--wine); font-weight: 850; white-space: nowrap; }
 
     .note {
       margin-top: 17px;
@@ -156,23 +204,8 @@
       border-radius: 12px;
       background: #fff0d7;
       color: #65462f;
+      font-size: .93rem;
     }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .info-card {
-      padding: 25px;
-      border-radius: 18px;
-      background: #f5eadc;
-    }
-
-    .info-card h3 { margin-top: 0; color: var(--wine); }
-    .info-card p { color: #5e5149; }
-    .info-card .button { margin-top: 10px; }
 
     .contact {
       display: flex;
@@ -186,7 +219,7 @@
     }
 
     .contact h2 { color: white; }
-    .contact p { color: #f2ddcb; }
+    .contact p { margin-bottom: 0; color: #f2ddcb; }
 
     footer {
       margin-top: 40px;
@@ -194,37 +227,44 @@
       background: #3f211b;
       color: #f8eadd;
       text-align: center;
+      font-size: .9rem;
     }
+
+    footer p { margin: 5px 0 0; }
 
     @media (max-width: 760px) {
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
-      .navlinks { gap: 12px; }
     }
 
     @media (max-width: 520px) {
-      .menu-grid, .info-grid { grid-template-columns: 1fr; }
-      .contact { align-items: flex-start; flex-direction: column; }
-      .navlinks { gap: 10px; font-size: .85rem; }
+      .navlinks { gap: 12px; font-size: .86rem; }
+      .brand { max-width: 170px; line-height: 1.2; }
+      .menu-grid, .extras { grid-template-columns: 1fr; }
+      .dish img { height: 230px; }
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 22px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">Sabor casero, recién horneado · Domicilio con costo extra</div>
+  <div class="topbar">Sabor casero, recién horneado · Servicio a domicilio con costo extra</div>
 
   <header id="inicio">
-    <nav class="nav">
+    <nav class="nav" aria-label="Navegación principal">
       <a class="brand" href="#inicio">Pollos y Cochinito Horneado</a>
       <div class="navlinks">
         <a href="#menu">Menú</a>
-        <a href="#visitanos">Ubicación</a>
-        <a href="#pedido">Contacto</a>
+        <a href="#pedido">WhatsApp</a>
       </div>
     </nav>
 
     <div class="hero">
       <div class="eyebrow">Hecho para compartir</div>
       <h1>Hoy se come rico y sin complicaciones.</h1>
-      <p>Disfruta cochinito horneado, pollo adobado y pollo a la naranja. Pide para recoger o pregunta por el servicio a domicilio.</p>
+      <p>Disfruta cochinito horneado, pollo adobado, pollo a la naranja y guarniciones. Pide para recoger o pregunta por el servicio a domicilio.</p>
       <div class="actions">
         <a class="button button-gold" href="#menu">Ver el menú ↓</a>
         <a class="button button-ghost" href="https://wa.me/529612008761?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
@@ -237,70 +277,71 @@
       <div class="section-head">
         <div class="section-kicker">Recién preparado</div>
         <h2>Menú y precios</h2>
-        <p>Escríbenos para confirmar disponibilidad y hacer tu pedido.</p>
+        <p>Mira algunas de nuestras comidas. Escríbenos para confirmar disponibilidad y hacer tu pedido.</p>
       </div>
 
       <div class="menu-grid">
         <article class="dish">
-          <h3>Cochinito horneado</h3>
-          <p>Para disfrutar en familia.</p>
-          <div class="price">$260 <span class="unit">el kg</span></div>
+          <img src="cochinito.png" alt="Cochinito horneado">
+          <div class="dish-content">
+            <h3>Cochinito horneado</h3>
+            <p>Para disfrutar en familia.</p>
+            <div class="price">$260 <span class="unit">el kg</span></div>
+          </div>
         </article>
+
         <article class="dish">
-          <h3>Pollo adobado</h3>
-          <p>Pollo entero con sabor adobado.</p>
-          <div class="price">$245 <span class="unit">entero</span></div>
+          <img src="pollo.png" alt="Pollo horneado preparado">
+          <div class="dish-content">
+            <h3>Pollo adobado</h3>
+            <p>Pollo entero con sabor adobado.</p>
+            <div class="price">$245 <span class="unit">entero</span></div>
+          </div>
         </article>
+
         <article class="dish">
-          <h3>Pollo a la naranja</h3>
-          <p>Una opción dulce y sabrosa.</p>
-          <div class="price">$245 <span class="unit">entero</span></div>
+          <img src="pollo.png" alt="Pollo horneado preparado">
+          <div class="dish-content">
+            <h3>Pollo a la naranja</h3>
+            <p>Una opción dulce y sabrosa.</p>
+            <div class="price">$245 <span class="unit">entero</span></div>
+          </div>
         </article>
+
         <article class="dish">
-          <h3>Medio pollo</h3>
-          <p>Una porción para disfrutar.</p>
-          <div class="price">$125</div>
+          <img src="pollo.png" alt="Pollo horneado preparado">
+          <div class="dish-content">
+            <h3>Medio pollo</h3>
+            <p>Una porción para disfrutar.</p>
+            <div class="price">$125</div>
+          </div>
         </article>
+
         <article class="dish">
-          <h3>Menudencia de pollo</h3>
-          <p>Pregunta por disponibilidad.</p>
-          <div class="price">$140 <span class="unit">el kg</span></div>
+          <img src="menudencia.png" alt="Menudencia de pollo preparada">
+          <div class="dish-content">
+            <h3>Menudencia de pollo</h3>
+            <p>Pregunta por la disponibilidad del día.</p>
+            <div class="price">$140 <span class="unit">el kg</span></div>
+          </div>
         </article>
+
         <article class="dish">
-          <h3>Sopa fría</h3>
-          <p>Guarnición fresca para acompañar.</p>
-          <div class="price">$20 <span class="unit">el cuarto</span></div>
-        </article>
-        <article class="dish">
-          <h3>Arroz extra</h3>
-          <p>Agrega un extra a tu pedido.</p>
-          <div class="price">$5</div>
-        </article>
-        <article class="dish">
-          <h3>Salsa extra</h3>
-          <p>Para darle más sabor a tu comida.</p>
-          <div class="price">$5</div>
+          <img src="sopa-fria.png" alt="Sopa fría de pasta">
+          <div class="dish-content">
+            <h3>Sopa fría</h3>
+            <p>Guarnición fresca para acompañar.</p>
+            <div class="price">$20 <span class="unit">el cuarto</span></div>
+          </div>
         </article>
       </div>
 
-      <div class="note">Precios en pesos mexicanos. Confirma disponibilidad y costo de envío al pedir.</div>
-    </section>
-
-    <section class="section" id="visitanos">
-      <div class="section-kicker">Estamos para atenderte</div>
-      <h2>¿Cómo pedir?</h2>
-      <div class="info-grid">
-        <article class="info-card">
-          <h3>📍 Visítanos</h3>
-          <p>10ma Ote entre 4ta y 5ta sur, barrio Los Mangos.</p>
-          <a class="button button-gold" href="https://www.google.com/maps/search/?api=1&query=10ma+Ote+entre+4ta+y+5ta+sur%2C+barrio+Los+Mangos" target="_blank" rel="noopener">Buscar en mapas</a>
-        </article>
-        <article class="info-card">
-          <h3>🛍️ Recoge o pide a domicilio</h3>
-          <p>Puedes recoger tu pedido o consultar el costo extra del servicio a domicilio.</p>
-          <a class="button button-gold" href="https://wa.me/529612008761?text=Hola%2C%20quisiera%20consultar%20el%20costo%20de%20env%C3%ADo" target="_blank" rel="noopener">Consultar envío</a>
-        </article>
+      <div class="extras">
+        <div class="extra"><strong>Arroz extra</strong><span>$5</span></div>
+        <div class="extra"><strong>Salsa extra</strong><span>$5</span></div>
       </div>
+
+      <div class="note">Precios en pesos mexicanos. Confirma disponibilidad y costo de envío al hacer tu pedido.</div>
     </section>
 
     <section class="section" id="pedido">
@@ -308,7 +349,7 @@
         <div>
           <div class="section-kicker" style="color:#f2bd63">Haz tu pedido</div>
           <h2>¡Te atendemos por WhatsApp!</h2>
-          <p>Llámanos o escríbenos al 961 200 8761.</p>
+          <p>Escríbenos al 961 200 8761. Puedes recoger tu pedido o consultar el costo extra de entrega.</p>
         </div>
         <a class="button button-whatsapp" href="https://wa.me/529612008761?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Abrir WhatsApp ↗</a>
       </div>
